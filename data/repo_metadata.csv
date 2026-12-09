@@ -1,0 +1,11 @@
+repo,primary_language,stars,repo_created_date,ai_adopted,ai_adoption_date,ai_adoption_month,ai_config_file
+pandas-dev/pandas,Python,50817,2010-08-24,1,2025-11-13,2025-11,AGENTS.md
+fastapi/fastapi,Python,105310,2018-12-08,0,,,
+huggingface/transformers,Python,169726,2018-10-29,1,2025-06-10,2025-06,AGENTS.md
+langchain-ai/langchain,Python,150586,2022-10-17,1,2025-07-21,2025-07,.github/copilot-instructions.md
+scikit-learn/scikit-learn,Python,68538,2010-08-17,1,2025-10-30,2025-10,AGENTS.md
+psf/requests,Python,54892,2011-02-13,0,,,
+django/django,Python,91289,2012-04-28,1,2026-03-05,2026-03,.github/copilot-instructions.md
+pallets/flask,Python,74698,2010-04-06,0,,,
+pydantic/pydantic,Python,29933,2017-05-03,1,2026-10-26,2026-10,AGENTS.md
+streamlit/streamlit,Python,46709,2019-08-24,1,2025-06-17,2025-06,.github/copilot-instructions.md
