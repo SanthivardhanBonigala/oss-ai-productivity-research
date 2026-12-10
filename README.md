@@ -1,56 +1,19 @@
-# oss-ai-productivity-research
+AI Coding Assistants and Open-Source Software Maintenance
 
-Empirical panel analysis of AI coding assistant adoption and open-source software maintenance.
+This repository contains my data pipeline and statistical analysis exploring how open-source software projects change after adopting formal AI coding guidelines (such as AGENTS.md and .github/copilot-instructions.md).
 
+Overview
 
+As engineering teams increasingly rely on AI coding assistants, an important question for IT management is whether structured AI workflows actually speed up maintenance or reduce bugs in complex codebases. To test this, I collected longitudinal activity data from 10 popular Python repositories (pandas, transformers, langchain, scikit-learn, django, pydantic, streamlit, fastapi, requests, and flask) and compared repositories before and after they introduced AI configuration files against control repositories that had not adopted them.
 
-markdown
+Data & Workflow
 
+• 01_data_collection/ (Python): Scripts using requests and pandas to pull 9,460 closed issues and pull requests from the GitHub API alongside commit histories for AI configuration files.
+• 02_database/ (SQLite): SQL queries (build_panel.sql) that clean and aggregate raw issue events into a balanced panel of 113 repository-month observations.
+• 03_econometrics/ (R): Panel regression and event-study scripts (01_run_models.R) built with fixest, modelsummary, and ggplot2 using repository and month fixed effects.
+• paper/: Summary statistics (Table1_Summary_Stats.html), regression output (Table2_DiD_Results.html), event-study visualization (Figure1_Event_Study.png), and the full write-up (Working_Paper.pdf).
 
+Main Takeaways
 
-\# AI Coding Assistants \& Open-Source Software Maintenance: A Staggered Difference-in-Differences Analysis
-
-
-
-\## Research Question
-
-Does the formal adoption of AI coding assistant workflows (`AGENTS.md`, `.github/copilot-instructions.md`) improve software maintenance speed or reduce bug volume in major open-source ecosystems?
-
-
-
-\## Methodology \& Data Pipeline
-
-\* \*\*Sample:\*\* 9,460 closed issues and pull requests across 10 major Python repositories (`pandas`, `transformers`, `langchain`, `scikit-learn`, `django`, `pydantic`, `streamlit`, `fastapi`, `requests`, `flask`), aggregated into \*\*113 repository-month observations\*\*.
-
-\* \*\*Identification Strategy:\*\* Staggered \*\*Two-Way Fixed Effects (TWFE) Difference-in-Differences\*\* exploiting repository-level adoption dates of standardized AI agent configuration files (7 treated repositories vs. 3 never-treated control repositories).
-
-\* \*\*Tech Stack:\*\*
-
-&#x20; \* `01\_data\_collection/` — \*\*Python\*\* (`requests`, `pandas`) scripts querying the GitHub REST API for longitudinal issue/PR trace data and commit histories of AI rule files.
-
-&#x20; \* `02\_database/` — \*\*SQLite\*\* relational schema (`build\_panel.sql`) aggregating raw events into a normalized repository-month panel.
-
-&#x20; \* `03\_econometrics/` — \*\*R\*\* (`fixest`, `modelsummary`, `ggplot2`) scripts estimating TWFE regressions with repository-clustered standard errors and dynamic event-study plots.
-
-
-
-\## Key Empirical Findings
-
-1\. \*\*Selection Bias vs. Causal Speed:\*\* Naive OLS suggests AI adoption slows bug resolution (`+3.03\*\*\*`), but adding repository and time fixed effects reduces the coefficient to statistical insignificance (`0.47`, $p > 0.10$), demonstrating that complex repositories were earlier adopters.
-
-2\. \*\*Bug Volume Reduction:\*\* Controlling for monthly pull request throughput and two-way fixed effects ($R^2 = 0.88$), AI workflow adoption is associated with a \*\*-0.66 log-point reduction ($p < 0.10$) in monthly bug reports\*\*.
-
-
-
-\## Repository Structure
-
-\* `01\_data\_collection/` — API scrapers and AI config commit detectors.
-
-\* `02\_database/` — SQL panel construction scripts.
-
-\* `03\_econometrics/` — R econometric scripts (`01\_run\_models.R`).
-
-\* `paper/` — Working paper, descriptive statistics (`Table1\_Summary\_Stats.html`), regression results (`Table2\_DiD\_Results.html`), and event study plot (`Figure1\_Event\_Study.png`).
-
-
-
+• Project Complexity & Selection Bias: A simple cross-sectional comparison makes it look like AI adoption slows down bug fixes (+3.03***), because larger, more complex repositories were the earliest adopters. Once repository and time fixed effects are included, that difference disappears (0.47, p > 0.10).
+• Fewer Monthly Bug Reports: Controlling for monthly pull request volume and two-way fixed effects (R² = 0.88), repositories show a -0.66 log-point drop (p < 0.10) in monthly bug reports after adopting formal AI workflow rules.
